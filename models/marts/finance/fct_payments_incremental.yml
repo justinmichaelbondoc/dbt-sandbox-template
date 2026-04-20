@@ -20,9 +20,10 @@ models:
         description: Payment status.
         data_tests:
           - accepted_values:
-              values:
-                - success
-                - fail
+              arguments:
+                values:
+                  - success
+                  - fail
       - name: created_at
         description: Timestamp when the payment was created.
         data_tests:
