@@ -1,0 +1,30 @@
+models:
+  - name: dim_customers
+    description: Comprehensive view of customer data consolidating attributes and order history.
+    config:
+      group: finance
+      access: public
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        entity:
+          type: primary
+          name: customer
+      - name: customer_name
+        description: The full name of the customer.
+        dimension:
+          type: categorical
+      - name: first_order_date
+        description: Date of the customer's first order.
+        dimension:
+          type: time
+        granularity: day
+      - name: most_recent_order_date
+        description: Date of the customer's most recent order.
+        dimension:
+          type: time
+        granularity: day
+      - name: number_of_orders
+        description: Total number of orders placed by the customer.
+    semantic_model:
+      enabled: true

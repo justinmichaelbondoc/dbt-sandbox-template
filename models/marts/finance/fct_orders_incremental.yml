@@ -1,0 +1,29 @@
+models:
+  - name: fct_orders_incremental
+    description: >
+      Incremental version of fct_orders using merge strategy. Processes only
+      new or updated orders since the last run, matched on order_id.
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+    columns:
+      - name: order_id
+        description: Primary key for orders.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to customers.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_jaffle_shop__customers')
+              field: customer_id
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null
+      - name: order_amount
+        description: Total successful payment amount for the order.
+        data_tests:
+          - not_null

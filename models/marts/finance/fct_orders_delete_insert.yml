@@ -1,0 +1,26 @@
+models:
+  - name: fct_orders_delete_insert
+    description: >
+      Incremental orders model using delete+insert strategy. Deletes and
+      reinserts all rows for each affected order_date partition — safe for
+      late-arriving data within a day window.
+    config:
+      materialized: incremental
+      incremental_strategy: delete+insert
+    columns:
+      - name: order_id
+        description: Primary key for orders.
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: Foreign key to customers.
+        data_tests:
+          - not_null
+      - name: order_date
+        description: Partition key — rows are deleted and reinserted per date.
+        data_tests:
+          - not_null
+      - name: order_amount
+        description: Total successful payment amount for the order.
+        data_tests:
+          - not_null

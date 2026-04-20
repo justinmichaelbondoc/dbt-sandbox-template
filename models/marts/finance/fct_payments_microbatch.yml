@@ -1,0 +1,23 @@
+models:
+  - name: fct_payments_microbatch
+    description: >
+      Payments model using microbatch incremental strategy (dbt 1.9+).
+      Processes one day of data per batch based on created_at. Useful for
+      testing microbatch behavior, batch retries, and event_time configuration.
+    config:
+      materialized: incremental
+      incremental_strategy: microbatch
+      event_time: created_at
+    columns:
+      - name: payment_id
+        description: Primary key for payments.
+        data_tests:
+          - not_null
+      - name: order_id
+        description: Foreign key to orders.
+        data_tests:
+          - not_null
+      - name: created_at
+        description: Event time used for microbatch partitioning.
+        data_tests:
+          - not_null

@@ -1,0 +1,65 @@
+models:
+  - name: fct_orders
+    config:
+      group: finance
+      access: public
+      contract:
+        enforced: true
+    latest_version: 2
+    columns:
+      - name: order_id
+        data_type: number
+        constraints:
+          - type: not_null
+        entity:
+          type: primary
+          name: order
+      - name: customer_id
+        data_type: number
+        entity:
+          type: foreign
+          name: customer
+      - name: order_amount
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 5"
+              config:
+                severity: warn
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                row_condition: "order_id is not null"
+                strictly: false
+        data_type: number
+      - name: order_date
+        data_type: date
+        dimension:
+          type: time
+        granularity: day
+      - name: created_at
+        data_type: date
+        dimension:
+          type: time
+        granularity: day
+    semantic_model:
+      enabled: true
+    metrics:
+      - name: order_count
+        agg: count
+        expr: order_id
+        type: simple
+        hidden: true
+        agg_time_dimension: order_date
+      - name: total_revenue
+        agg: sum
+        expr: order_amount
+        type: simple
+        label: Total Revenue
+        agg_time_dimension: order_date
+      - name: customer_order_count
+        agg: count_distinct
+        expr: order_id
+        type: simple
+        label: Customer Order Count
+        agg_time_dimension: order_date

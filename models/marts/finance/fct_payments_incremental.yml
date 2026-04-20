@@ -1,0 +1,29 @@
+models:
+  - name: fct_payments_incremental
+    description: >
+      Incremental payments model using append strategy. New payment records
+      are appended based on created_at — no deduplication occurs. Useful for
+      testing append behavior and duplicate-row scenarios.
+    config:
+      materialized: incremental
+      incremental_strategy: append
+    columns:
+      - name: payment_id
+        description: Primary key for payments.
+        data_tests:
+          - not_null
+      - name: order_id
+        description: Foreign key to orders.
+        data_tests:
+          - not_null
+      - name: status
+        description: Payment status.
+        data_tests:
+          - accepted_values:
+              values:
+                - success
+                - fail
+      - name: created_at
+        description: Timestamp when the payment was created.
+        data_tests:
+          - not_null
