@@ -13,7 +13,7 @@ Each issue gets its own isolated branch — `main` stays clean.
 
 ## Getting started (one-time setup)
 
-1. Click **"Use this template"** → **"Create a new repository"** and name it exactly `dbt-cse-sandbox`
+1. Click **"Use this template"** → **"Create a new repository"** and name it exactly `dbt-sandbox`
 2. Connect the repo to a new dbt Cloud project pointed at your Snowflake sandbox
 3. Create a production environment and a job named exactly **`Sandbox Build`**
 4. Connect the `dbt` and `GitHub` MCPs in Runlayer
