@@ -6,6 +6,6 @@ snapshots:
       database: staging
       unique_key: id
       strategy: timestamp
-      updated_at: created_at
+      updated_at: created
       hard_deletes: new_record
       dbt_valid_to_current: "to_date('9999-12-31')"

@@ -3,7 +3,7 @@
         materialized='incremental',
         incremental_strategy='microbatch',
         event_time='created_at',
-        begin='2018-01-01',
+        begin='2024-01-01',
         batch_size='day'
     )
 }}
