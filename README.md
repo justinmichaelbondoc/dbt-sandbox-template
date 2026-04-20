@@ -5,7 +5,7 @@ A dbt project template for reproducing dbt issues in an isolated sandbox environ
 ## What this is
 
 This repo is designed to be used alongside the `dbt-sandbox-repro` Runlayer skill. When you hit a dbt issue you need to reproduce, the skill:
-1. Creates a new branch off `main` named `ticket/<id>-<slug>`
+1. Creates a new branch scoped to the issue
 2. Pushes any reproduction models to that branch
 3. Triggers a dbt Cloud production job run against that branch (no merge to main needed)
 
@@ -35,8 +35,11 @@ All models are built on the standard Jaffle Shop + Stripe seed data.
 
 ## Branch naming convention
 
-```
-ticket/<issue-id>-<short-slug>
-```
+Branches are named based on the source of the issue:
 
-Example: `ticket/118882-node-path-snapshot-regression`
+| Source | Format | Example |
+|---|---|---|
+| Zendesk ticket | `ticket/<id>-<slug>` | `ticket/12345-incremental-merge-issue` |
+| Jira issue | `jira/<key>-<slug>` | `jira/ENG-1234-microbatch-batch-size` |
+| GitHub issue/PR | `gh/<number>-<slug>` | `gh/567-snapshot-not-updating` |
+| Plain description | `repro/<slug>` | `repro/incremental-duplicate-rows` |
