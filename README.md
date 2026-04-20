@@ -1,23 +1,23 @@
-# dbt-cse-sandbox-template
+# dbt-sandbox-template
 
-A dbt project template for CSEs to quickly spin up isolated sandbox environments when reproducing customer ticket issues.
+A dbt project template for reproducing dbt issues in an isolated sandbox environment. Works for any dbt Labs team member — CSEs, SWEs, SAs, PS.
 
 ## What this is
 
-This repo is designed to be used alongside the `cse-test-env` Runlayer skill. When a CSE gets a customer ticket, the skill:
+This repo is designed to be used alongside the `dbt-sandbox-repro` Runlayer skill. When you hit a dbt issue you need to reproduce, the skill:
 1. Creates a new branch off `main` named `ticket/<id>-<slug>`
 2. Pushes any reproduction models to that branch
 3. Triggers a dbt Cloud production job run against that branch (no merge to main needed)
 
-Each ticket gets its own isolated branch — `main` stays clean.
+Each issue gets its own isolated branch — `main` stays clean.
 
 ## Getting started (one-time setup)
 
 1. Click **"Use this template"** → **"Create a new repository"** and name it exactly `dbt-cse-sandbox`
 2. Connect the repo to a new dbt Cloud project pointed at your Snowflake sandbox
-3. Create a production environment and a job named exactly **`CSE Sandbox Build`**
+3. Create a production environment and a job named exactly **`Sandbox Build`**
 4. Connect the `dbt` and `GitHub` MCPs in Runlayer
-5. Install the skill: `uvx runlayer skills add cse-test-env`
+5. Install the skill: `uvx runlayer skills add dbt-sandbox-repro`
 
 See the skill docs for full setup instructions.
 
@@ -36,7 +36,7 @@ All models are built on the standard Jaffle Shop + Stripe seed data.
 ## Branch naming convention
 
 ```
-ticket/<zendesk-id>-<short-slug>
+ticket/<issue-id>-<short-slug>
 ```
 
 Example: `ticket/118882-node-path-snapshot-regression`
