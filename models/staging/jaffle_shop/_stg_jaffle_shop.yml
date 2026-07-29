@@ -28,7 +28,6 @@ models:
                 values:
                   - completed
                   - shipped
-                  - returned
                   - placed
                   - return_pending
 
