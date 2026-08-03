@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,email,status
+1,Alice,Nguyen,alice@example.com,active
+2,Ben,Kramer,ben@example.com,active
+3,,Smith,carol@example.com,active
+4,Dave,,dave@example.com,inactive
+5,Erin,Lee,,active
+6,Frank,Ortiz,frank@example.com,pending
+7,Grace,,grace@example.com,active
+7,Grace,Hall,grace@example.com,active
+8,Hank,Wu,hank@example.com,
+9,Ivy,Park,ivy@example.com,active
