@@ -1,0 +1,8 @@
+snapshots:
+  - name: repro_snapshot
+    relation: ref('repro_upstream_model')
+    config:
+      schema: snapshots
+      unique_key: id
+      strategy: check
+      check_cols: all

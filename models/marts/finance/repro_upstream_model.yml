@@ -1,0 +1,9 @@
+models:
+  - name: repro_upstream_model
+    columns:
+      - name: id
+        tests:
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
